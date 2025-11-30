@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xzit.springbootninetestproject.mapper.OrderMapper">
+
+    <resultMap id="orderResultMap" type="com.xzit.springbootninetestproject.entity.Order">
+        <id column="id" property="id"/>
+        <result column="order_number" property="orderNumber"/>
+        <result column="status" property="status"/>
+        <result column="payment_status" property="paymentStatus"/>
+    </resultMap>
+
+    <select id="selectListInOrder" resultMap="orderResultMap">
+        select * from erp_order
+    </select>
+
+</mapper>

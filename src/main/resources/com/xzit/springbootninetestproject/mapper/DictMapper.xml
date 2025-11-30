@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xzit.springbootninetestproject.mapper.DictMapper">
+
+    <resultMap id="dictResultMap" type="com.xzit.springbootninetestproject.entity.Dict">
+        <id column="id" property="id"/>
+        <result column="dict_type" property="dictType"/>
+        <result column="dict_code" property="dictCode"/>
+        <result column="dict_value" property="dictValue"/>
+        <result column="sort" property="sort"/>
+        <result column="remark" property="remark"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="dictResultMap">
+        select *
+        from sys_dict;
+    </select>
+
+    <select id="selectByTypeAndCode" resultMap="dictResultMap">
+        select * from sys_dict
+        <where>
+            <if test="dictType != null">
+                and dict_type = #{dictType}
+            </if>
+            <if test="dictCode != null">
+                and dict_code = #{dictCode}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByType" resultMap="dictResultMap">
+        select * from sys_dict
+        <where>
+            <if test="dictType != null">
+                and dict_type = #{dictType}
+            </if>
+        </where>
+    </select>
+
+    <update id="updateDictById" parameterType="dict">
+        update sys_dict
+        <set>
+            <if test="dictType != null">
+                dict_type = #{dictType},
+            </if>
+            <if test="dictCode != null">
+                dict_code = #{dictCode},
+            </if>
+            <if test="dictValue != null">
+                dict_value = #{dictValue},
+            </if>
+            <if test="sort != null">
+                sort = #{sort},
+            </if>
+            <if test="remark != null">
+                remark = #{remark}
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

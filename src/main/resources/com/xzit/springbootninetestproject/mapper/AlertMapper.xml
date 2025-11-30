@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xzit.springbootninetestproject.mapper.AlertMapper">
+
+    <resultMap id="alertResultMap" type="com.xzit.springbootninetestproject.entity.Alert">
+        <id column="id" property="id"/>
+        <result column="device_id" property="deviceId"/>
+        <result column="alert_type" property="alertType"/>
+        <result column="message" property="message"/>
+        <result column="severity" property="severity"/>
+        <result column="timestamp" property="timestamp"/>
+        <result column="acknowledge" property="acknowledge"/>
+    </resultMap>
+
+    <insert id="batchInsert" parameterType="list">
+        insert into alerts(id,device_id,alert_type,message,severity,timestamp,acknowledge)
+        values
+        <foreach collection="list" item="alert" separator=",">
+            (#{alert.id},#{alert.deviceId},#{alert.alertType},#{alert.message}
+            ,#{alert.severity},#{alert.timestamp},#{alert.acknowledge})
+        </foreach>
+    </insert>
+
+    <select id="selectAlerts" resultMap="alertResultMap">
+        select * from alerts
+        <where>
+            <if test="deviceId != null">
+                and device_id = #{deviceId}
+            </if>
+            <if test="severity != null">
+                and severity = #{severity}
+            </if>
+            <if test="startTime != null">
+                and timestamp >= #{startTime}
+            </if>
+            <if test="endTime != null">
+                and timestamp &lt;= #{endTime}
+            </if>
+        </where>
+        order by timestamp desc
+        limit #{offset}, #{size}
+    </select>
+
+    <select id="countAlerts" resultType="long">
+        select count(*) from alerts
+        <where>
+            <if test="deviceId != null">
+                and device_id = #{deviceId}
+            </if>
+            <if test="severity != null">
+                and severity = #{severity}
+            </if>
+            <if test="startTime != null">
+                and timestamp >= #{startTime}
+            </if>
+            <if test="endTime != null">
+                and timestamp &lt;= #{endTime}
+            </if>
+        </where>
+    </select>
+
+</mapper>

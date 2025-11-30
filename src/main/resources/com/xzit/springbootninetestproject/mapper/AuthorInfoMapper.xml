@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xzit.springbootninetestproject.mapper.AuthorInfoMapper">
+
+    <resultMap id="authorResultMap" type="com.xzit.springbootninetestproject.entity.AuthorInfo">
+        <id column="id" property="id"/>
+        <result column="uname" property="userName"/>
+        <result column="pwd" property="passWord"/>
+        <result column="lasttime" property="lastTime"/>
+    </resultMap>
+
+    <insert id="myInsert">
+        insert into author(id, uname, pwd)
+        values (default, #{userName}, #{passWord})
+    </insert>
+
+    <select id="selectOneByUserNameAndPassWord" resultMap="authorResultMap">
+        select * from author
+        <where>
+            <if test="userName != null and userName != ''">
+                uname = #{userName}
+            </if>
+            <if test="passWord != null and passWord != ''">
+                and pwd = #{passWord}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectOneByUserName" resultMap="authorResultMap">
+        select * from author
+        <where>
+            <if test="userName != null and userName != ''">
+                uname = #{userName};
+            </if>
+        </where>
+    </select>
+
+    <update id="updateLastTimeById">
+        update author
+        set lasttime = #{lastTime}
+        where id = #{id}
+    </update>
+
+</mapper>

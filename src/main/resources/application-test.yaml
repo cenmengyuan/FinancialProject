@@ -1,0 +1,29 @@
+#server:
+#  port: 8081
+
+#druid数据源连接池配置
+spring:
+  datasource:
+    druid:
+      url: jdbc:mysql://localhost:6606/nineproject?serverTimezone=GMT%2B8&useSSL=false
+      username: root
+      password: asd1314521
+
+  #下面是事务的统一配置
+  transaction:
+    default-timeout: 10s
+
+  #async的配置
+
+#mybatis-plus的基础配置
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:com/xzit/springbootninetestproject/mapper/*.xml
+  type-aliases-package: com.xzit.springbootninetestproject.entity
+
+#简化日志配置，在yaml文件下配置日志文件的文件路径、文件名称
+logging:
+  file:
+    name: myApp-test.log #日志文件名称
+    path: ./logs #将日志文件输出到当前项目的目录下
